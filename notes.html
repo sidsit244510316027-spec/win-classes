@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse and download Win Classes study notes.">
+  <title>Win Classes | Study Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Plus Jakarta Sans", Arial, sans-serif;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: #f8fafc;
+    }
+
+    .site-header {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px max(20px, calc((100vw - 1120px) / 2));
+      border-bottom: 1px solid #e2e8f0;
+      background: rgba(255, 255, 255, .94);
+    }
+
+    .brand {
+      color: #0f172a;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+
+    .brand span { color: #4f46e5; }
+    .button {
+      min-height: 40px;
+      padding: 9px 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      background: #fff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+
+    .button:hover { border-color: #a5b4fc; background: #eef2ff; }
+    main { width: min(1120px, calc(100% - 40px)); margin: 38px auto 64px; }
+
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 36px;
+      border-radius: 26px;
+      background: linear-gradient(125deg, #0f172a, #312e81 70%, #4f46e5);
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(30, 41, 59, .14);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #c7d2fe;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -.05em; }
+    .hero-copy { max-width: 580px; margin: 13px 0 0; color: #e0e7ff; font-size: 15px; line-height: 1.7; }
+    .library-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 34px 0 15px;
+    }
+
+    .library-heading p { margin: 0 0 5px; color: #4f46e5; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -.04em; }
+    .notes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .note-card {
+      min-height: 188px;
+      padding: 20px;
+      border: 1px solid #e2e8f0;
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .note-card { display: flex; flex-direction: column; align-items: stretch; box-shadow: 0 4px 14px rgba(15, 23, 42, .035); }
+    .note-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .file-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #fef2f2; color: #dc2626; font-size: 18px; font-weight: 800; }
+    .subject { display: inline-flex; width: fit-content; margin-top: 16px; padding: 5px 9px; border-radius: 7px; background: #f1f5f9; color: #475569; font-size: 10px; font-weight: 800; }
+    .semester { display: inline-flex; width: fit-content; margin: 8px 0 0 6px; padding: 5px 9px; border-radius: 7px; background: #eef2ff; color: #4338ca; font-size: 10px; font-weight: 800; }
+    .note-card h3 { margin: 10px 0 4px; font-size: 16px; line-height: 1.45; }
+    .file-name { margin: 0 0 15px; color: #64748b; font-size: 11px; overflow-wrap: anywhere; }
+    .note-card .button { width: 100%; margin-top: auto; }
+    .library-status { margin: 18px 0; color: #475569; font-size: 14px; }
+
+    footer { padding: 24px 20px; color: #64748b; font-size: 12px; text-align: center; }
+
+    @media (max-width: 760px) {
+      .hero { align-items: flex-start; flex-direction: column; padding: 26px 22px; }
+      .notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { margin-top: 22px; }
+    }
+
+    @media (max-width: 520px) {
+      .site-header { padding-right: 16px; padding-left: 16px; }
+      main { width: calc(100% - 28px); }
+      .notes-grid { grid-template-columns: 1fr; }
+      .library-heading { align-items: flex-start; }
+      h2 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./notes.html">Win Classes <span>Notes</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Shared study library</p>
+        <h1>Study Notes</h1>
+        <p class="hero-copy">Browse and download published study PDFs, including Gujarati mathematics chapters.</p>
+      </div>
+    </section>
+
+    <div class="library-heading">
+      <div>
+        <p>Shared library</p>
+        <h2>Available Notes</h2>
+      </div>
+      <span id="note-count" aria-live="polite"></span>
+    </div>
+    <p class="library-status" id="library-status" role="status">Loading notes…</p>
+    <section class="notes-grid" id="notes-grid" aria-label="Published study notes">
+    </section>
+
+  </main>
+
+  <footer>Win Classes · Public, read-only study materials</footer>
+  <script type="module">
+    import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js";
+
+    const bucket = "notes";
+    const grid = document.querySelector("#notes-grid");
+    const status = document.querySelector("#library-status");
+    const count = document.querySelector("#note-count");
+
+    function addText(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.append(element);
+      return element;
+    }
+
+    function renderNote(note) {
+      const card = document.createElement("article");
+      card.className = "note-card";
+
+      const top = document.createElement("div");
+      top.className = "note-card-top";
+      const icon = addText(top, "span", "file-icon", "PDF");
+      icon.setAttribute("aria-hidden", "true");
+      card.append(top);
+
+      addText(card, "span", "subject", note.subject);
+      if (note.semester) addText(card, "span", "semester", `Semester ${note.semester}`);
+      addText(card, "h3", "", note.title);
+      addText(card, "p", "file-name", note.file_name);
+
+      const link = addText(card, "a", "button", "Open PDF");
+      const encodedPath = note.storage_path.split("/").map(encodeURIComponent).join("/");
+      link.href = `${SUPABASE_URL}/storage/v1/object/public/${bucket}/${encodedPath}`;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      grid.append(card);
+    }
+
+    async function loadNotes() {
+      const endpoint = new URL(`${SUPABASE_URL}/rest/v1/notes`);
+      endpoint.search = new URLSearchParams({
+        select: "title,subject,semester,file_name,storage_path",
+        is_published: "eq.true",
+        order: "created_at.desc"
+      });
+
+      const response = await fetch(endpoint, {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY
+        }
+      });
+      if (!response.ok) throw new Error(`Notes request failed (${response.status})`);
+
+      const notes = await response.json();
+      grid.replaceChildren();
+      notes.forEach(renderNote);
+      count.textContent = `${notes.length} ${notes.length === 1 ? "note" : "notes"}`;
+      status.textContent = notes.length ? "" : "No published notes are available yet.";
+      status.hidden = notes.length > 0;
+    }
+
+    loadNotes().catch((error) => {
+      console.error("Unable to load notes from Supabase.", error);
+      status.textContent = "Notes could not be loaded. Please try again later.";
+    });
+  </script>
+</body>
+</html>

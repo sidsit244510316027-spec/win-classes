@@ -1,0 +1,8 @@
+{
+  "name": "win-classes-platform",
+  "private": true,
+  "description": "Zero-dependency Educational Platform with Classes 1-12 curriculum, video learning, and online quiz engine",
+  "scripts": {
+    "start": "powershell -ExecutionPolicy Bypass -File .\\serve.ps1"
+  }
+}
